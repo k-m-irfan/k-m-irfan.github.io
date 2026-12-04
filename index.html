@@ -129,7 +129,7 @@
   .cv:hover svg { transform: translateY(3px); }
   /* short screens: swap the bio for the one-line tagline, then drop extras */
   @media (max-height: 700px), (max-width: 720px) and (max-height: 1100px) { .bio { display: none; } .tagline { display: block; } }
-  @media (max-height: 620px), (max-width: 720px) and (max-height: 760px) { .upcoming { display: none; } }
+  @media (max-height: 620px) and (min-width: 721px), (max-width: 720px) and (max-height: 600px) { .upcoming { display: none; } }
   @media (max-height: 460px) { .photo, .side { display: none; } .top { grid-template-columns: minmax(0, 1fr); } }
   @media (max-height: 500px) { .kicker { display: none; } }
   @media (max-height: 420px) { .hero .links { display: none; } }
@@ -242,10 +242,12 @@
     .hero h1 { font-size: clamp(28px, min(8.5vw, 6vh), 46px); }
     .top { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; align-content: center; }
     /* phones: a centred round photo sized by whatever room the hero has left */
-    .side { order: -1; }
+    /* the photo leads; the upcoming list follows the intro */
+    .side { display: contents; }
+    .photo { order: -1; }
+    .top:has(.upcoming:not(:empty)) { --phone-rest: 590px; }
     .photo { width: min(100%, clamp(120px, calc(100svh - var(--bar) - var(--phone-rest, 500px)), 320px)); margin: 0 auto; }
     .photo img { object-position: 50% 44%; transform: none; }
-    .upcoming { display: none; }
     .cta { grid-template-columns: minmax(0, 1fr); }
     .kicker .wide { display: none; }
     .kicker .narrow { display: inline; }
@@ -266,6 +268,8 @@
   }
   /* short phones: smaller photo so the hero still fits */
   @media (max-width: 720px) and (max-height: 580px) { .photo { display: none; } }
+  /* phones showing the upcoming list: the photo gives way first on short screens */
+  @media (max-width: 720px) and (max-height: 760px) { .top:has(.upcoming:not(:empty)) .photo { display: none; } }
   /* motion: entrance and reveal effects are skipped for reduced motion */
   body, .field { transition: background-color .3s, color .3s; }
   .media video, .media img { transition: transform .9s var(--ease); }
@@ -348,7 +352,7 @@
 
   <section id="news" class="field">
     <div class="wrap">
-      <div class="sh"><h2>News</h2><span class="lbl meta">Updates &amp; talks</span></div>
+      <div class="sh"><h2>News</h2><span class="lbl meta">Updates &amp; events</span></div>
       <div id="newslist"></div>
     </div>
   </section>

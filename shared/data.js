@@ -28,14 +28,14 @@ window.PROFILE = {
   // newest first
   news: [
     { date: "Dec 2026", tag: "Upcoming", text: "Presenting <b>LongShOT</b> at <b>NeurIPS 2026</b>.", link: "https://longshot.cvmbzuai.com/" },
-    { date: "Oct 2026", tag: "Upcoming", text: "Presenting <b>Omni-Embed-Mini</b> and <b>MediX-R1</b> at <b>EMNLP 2026</b>.", link: null },
+    { date: "Oct 2026", tag: "Conference", text: "Presented <b>Omni-Embed-Mini</b> and <b>MediX-R1</b> at the <b>EMNLP 2026 Findings</b> poster session.", link: null },
     { date: "Sep 2026", tag: "Paper", text: "Released <b>Hard Vision, Easy Vision</b>: what GPT-6 Astra reveals across 55 vision benchmarks.", link: "https://arxiv.org/pdf/2609.35718" },
     { date: "Sep 2026", tag: "Award", text: "<b>StreamShot</b> won <b>1st place</b> (EgoConv) and <b>LongShotV2</b> was <b>runner-up</b> (EgoLongQA) at the <b>Wearable AI Grand Challenge @ ECCV 2026</b>.", link: "https://wearable-ai-workshop.github.io/#:~:text=%F0%9F%8F%86%20Grand%20Challenge%20Winners" },
     { date: "Sep 2026", tag: "Paper", text: "<b>LongShOT</b> accepted to <b>NeurIPS 2026</b> as a poster.", link: "https://longshot.cvmbzuai.com/" },
     { date: "Aug 2026", tag: "Paper", text: "<b>Omni-Embed-Mini</b> and <b>MediX-R1</b> accepted to <b>EMNLP 2026 Findings</b>.", link: "https://omniembed.cvmbzuai.com/" },
     { date: "Jul 2026", tag: "Paper", text: "Released <b>LongShOT</b>, a benchmark and agent for omni-modal reasoning in long videos.", link: "https://longshot.cvmbzuai.com/" },
     { date: "Jan 2026", tag: "Demo", text: "Personalized wearable assistants for elderly care at <b>Machines Can Think 2026</b>.", link: null },
-    { date: "Nov 2025", tag: "Talk", text: "Presenting <b>BiMediX2</b> at <b>EMNLP 2025</b>.", link: null },
+    { date: "Nov 2025", tag: "Conference", text: "Presented <b>BiMediX2</b> at the <b>EMNLP 2025 Findings</b> poster session.", link: null },
     { date: "Oct 2025", tag: "Demo", text: "Showcased assistive AI wearables (smart glasses, smartwatch, EEG) at <b>GITEX 2025</b>.", link: "https://mbzuai.ac.ae/news/mbzuai-to-showcase-assistive-ai-technologies-at-gitex-2025/" },
     { date: "Aug 2025", tag: "Paper", text: "Three papers at <b>EMNLP 2025</b>: <b>BiMediX2</b>, <b>ViMUL</b> and <b>MAviS</b>.", link: null },
     { date: "Aug 2025", tag: "Career", text: "Started my <b>PhD in Computer Vision</b> at MBZUAI.", link: null },
