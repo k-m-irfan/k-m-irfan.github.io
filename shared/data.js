@@ -28,6 +28,7 @@ window.PROFILE = {
   // newest first
   news: [
     { date: "Dec 2026", tag: "Upcoming", text: "Presenting <b>LongShOT</b> at <b>NeurIPS 2026</b>.", link: "https://longshot.cvmbzuai.com/" },
+    { date: "Nov 2026", tag: "Patent", text: "<b>LLMVoX</b> granted a <b>US patent</b> (No. 12,784,733): autoregressive streaming text-to-speech for any LLM.", link: null },
     { date: "Oct 2026", tag: "Conference", text: "Presented <b>Omni-Embed-Mini</b> and <b>MediX-R1</b> at the <b>EMNLP 2026 Findings</b> poster session.", link: null },
     { date: "Sep 2026", tag: "Paper", text: "Released <b>Hard Vision, Easy Vision</b>: what GPT-6 Astra reveals across 55 vision benchmarks.", link: "https://arxiv.org/pdf/2609.35718" },
     { date: "Sep 2026", tag: "Award", text: "<b>StreamShot</b> won <b>1st place</b> (EgoConv) and <b>LongShotV2</b> was <b>runner-up</b> (EgoLongQA) at the <b>Wearable AI Grand Challenge @ ECCV 2026</b>.", link: "https://wearable-ai-workshop.github.io/#:~:text=%F0%9F%8F%86%20Grand%20Challenge%20Winners" },
@@ -92,7 +93,7 @@ window.PROFILE = {
     {
       id: "longshot",
       date: "2025-12",
-      title: "LongShOT: A Benchmark for Omni-Modal Reasoning in Long Videos",
+      title: "LongShOT: A Benchmark and Agentic Framework for Omni-Modal Reasoning in Long Videos",
       short: "LongShOT",
       authors: "<u>M. I. Kurpath</u>*, J. M. Kaithakkodan*, J. Zhou, S. S. Mullappilly, M. Almansoori, …, H. Cholakkal",
       venue: "NeurIPS 2026 Poster",
@@ -191,6 +192,22 @@ window.PROFILE = {
       role: "B.Tech, Electrical and Electronics Engineering",
       place: "Karaikal, India",
       text: "Wearable arm-hand teleoperation controller, published in the Sensors & Actuators A journal.",
+    },
+  ],
+
+  // newest first; inventors in paper author order, own name underlined
+  patents: [
+    {
+      id: "llmvox-patent",
+      title: "LLMVoX: Autoregressive Streaming Text-to-Speech Model for Any Large Language Model (LLM)",
+      number: "US 12,784,733",
+      status: "Granted",
+      date: "Nov 3, 2026",
+      year: 2026,
+      inventors: "S. Shikhar, <u>M. I. Kurpath</u>, S. S. Mullappilly, J. Lahoud, F. S. Khan, R. M. Anwer, S. Khan, H. Cholakkal",
+      assignee: "Mohamed bin Zayed University of Artificial Intelligence",
+      related: "llmvox",
+      link: null,
     },
   ],
 
