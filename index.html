@@ -243,6 +243,17 @@
   .tag-Upcoming { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-soft); }
   .news { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 
+  /* patents */
+  .patent { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 12px; padding: 20px 22px; }
+  .patent + .patent { border-top: 1px solid var(--border); }
+  .patent .y { color: var(--accent); padding-top: 3px; }
+  .patent h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+  .patent h3 a:hover { color: var(--accent); }
+  .patent .auth { color: var(--faint); font-size: 13.5px; }
+  .patent .auth u { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .patent .chips { margin-top: 12px; }
+  .patent .as { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
   /* awards & service */
   .three { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
   .cardhead { padding: 16px 22px 12px; color: var(--faint); text-transform: uppercase; border-bottom: 1px solid var(--border); }
@@ -293,6 +304,7 @@
     .pubgrid, .three { grid-template-columns: minmax(0,1fr); }
     .svc { grid-template-columns: minmax(0,1fr); gap: 8px; }
     .svc { grid-template-columns: minmax(0,1fr); gap: 2px; }
+    .patent { grid-template-columns: minmax(0,1fr); gap: 6px; padding: 18px; }
     .prow { grid-template-columns: minmax(0,1fr); }
     .xp { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 18px; }
     .xp .rail { display: none; }
@@ -337,6 +349,11 @@
     <div class="pubgrid" id="featured"></div>
     <div class="sechead sub"><h3>All publications</h3><span class="mono">* equal contribution</span></div>
     <div class="card publist" id="publist"></div>
+  </section>
+
+  <section id="patents">
+    <div class="sechead"><h2>Patents</h2><span class="mono" id="patcount"></span></div>
+    <div class="card" id="patentlist"></div>
   </section>
 
   <section id="experience">
@@ -420,7 +437,7 @@
   const DL = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>`;
   const socials = [["Google Scholar", L.scholar, "scholar"], ["GitHub", L.github, "github"],
     ["LinkedIn", L.linkedin, "linkedin"], ["Hugging Face", L.huggingface, "huggingface"]].filter(([, h]) => h);
-  const sections = [["news", "News"], ["research", "Research"], ["experience", "Experience"], ["awards-sec", "Awards"], ["service", "Service"]];
+  const sections = [["news", "News"], ["research", "Research"], ["patents", "Patents"], ["experience", "Experience"], ["awards-sec", "Awards"], ["service", "Service"]];
   const catchMe = P.news.filter((n) => n.tag === "Upcoming").reverse(); // news is newest first; show soonest first
   $("side").innerHTML = `
     <div class="who">
@@ -531,6 +548,21 @@
   fitNews();
   addEventListener("resize", fitNews);
   document.fonts?.ready.then(fitNews);
+
+  // patents
+  const patents = P.patents || [];
+  $("patcount").textContent = `${patents.filter((t) => t.status === "Granted").length} granted`;
+  $("patentlist").innerHTML = patents.map((t) => {
+    const rel = pubs.find((p) => p.id === t.related);
+    return `
+    <div class="patent"><span class="mono y">${esc(t.year)}</span><div>
+      <h3>${t.link ? `<a href="${esc(t.link)}"${ext(t.link)}>${esc(t.title)} ↗</a>` : esc(t.title)}</h3>
+      <div class="auth">${t.inventors}</div>
+      <div class="chips"><span class="chip accent">${esc(t.number)}</span><span class="chip">${esc(t.status)} ${esc(t.date)}</span></div>
+      <div class="as">${esc(t.assignee)}${rel ? ` · Based on ${esc(rel.short)} (${esc(rel.venue)})` : ""}</div>
+    </div></div>`;
+  }).join("");
+  if (!patents.length) $("patents").remove();
 
   // awards
   $("awards").innerHTML = P.awards.map((a) => `
